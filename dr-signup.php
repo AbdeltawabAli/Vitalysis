@@ -1,81 +1,61 @@
-<?php include_once "header.php"; ?>
+<?php
+session_start();
+include_once "config.php";
 
-<body>
+$fname = mysqli_real_escape_string($conn, $_POST['fname']);
+$lname = mysqli_real_escape_string($conn, $_POST['lname']);
+$email = mysqli_real_escape_string($conn, $_POST['email']);
+$password = mysqli_real_escape_string($conn, $_POST['password']);
+$dr = mysqli_real_escape_string($conn, $_POST['dr']);
 
-    <div class="header">
-        <div class="logo"><a style="text-decoration: none; color: #e95057;" href="index.html">vitalysis</a></div>
-        <input type="checkbox" id="nav_check" hidden>
-        <nav>
-            <ul>
-                <li>
-                    <a href="index.html">Home</a>
-                </li>
-                <li>
-                    <a href="login.php"> DR Chat</a>
-                </li>
-                <li>
-                    <a  href="http://127.0.0.1:552/medical_chat">Chat Bot</a>
-                </li>
-                <li>
-                    <a href="about-us.html">About</a>
+if (!empty($fname) && !empty($lname) && !empty($email) && !empty($password)) {
+    if (filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $sql = mysqli_query($conn, "SELECT * FROM users WHERE email = '{$email}'");
+        if (mysqli_num_rows($sql) > 0) {
+            echo "$email - This email already exists!";
+        } else {
+            if (isset($_FILES['image'])) {
+                $img_name = $_FILES['image']['name'];
+                $img_type = $_FILES['image']['type'];
+                $tmp_name = $_FILES['image']['tmp_name'];
 
-                </li>
-                <li>
-                    <a href="login.php" class="login active">LOGIN</a>
-                </li>
-            </ul>
-        </nav>
-        <label for="nav_check" class="hamburger">
-            <div></div>
-            <div></div>
-        </label>
-    </div>
+                $img_explode = explode('.', $img_name);
+                $img_ext = end($img_explode);
 
-    <div style="  background: #ffffff;
-    color: black;" class="wrapper">
-        <section class="form signup">
-            <header>SIGNUP- admin</header>
-            <form action="#" method="POST" enctype="multipart/form-data" autocomplete="off">
-                <div class="error-text"></div>
-                <div class="name-details">
-                    <div class="field input">
-                        <label>First Name</label>
-                        <input type="text" name="fname" placeholder="First name" required>
-                    </div>
-                    <div class="field input">
-                        <label>Last Name</label>
-                        <input type="text" name="lname" placeholder="Last name" required>
-                    </div>
-                </div>
-                <div class="field input">
-                    <label>Email Address</label>
-                    <input type="text" name="email" placeholder="Enter your email" required>
-                </div>
-                <div class="field input">
-                    <label>Password</label>
-                    <input type="password" name="password" placeholder="Enter new password" required>
-                    <i class="fas fa-eye"></i>
-                </div>
-                <div class="">
-                    <input type="checkbox" id="dr" name="dr" value="dr">
-                    <label for="dr"> DOCTOR</label><br>
-                </div>
+                $extensions = ["jpeg", "png", "jpg"];
+                if (in_array($img_ext, $extensions) === true) {
+                    $types = ["image/jpeg", "image/jpg", "image/png"];
+                    if (in_array($img_type, $types) === true) {
+                        $time = time();
+                        $new_img_name = $time . $img_name;
+                        if (move_uploaded_file($tmp_name, "images/" . $new_img_name)) {
+                            $ran_id = rand(time(), 100000000);
+                            $status = "Active now";
+                            $encrypt_pass = md5($password);
+                            // Modify the $dr assignment to store "Dr" if checked and an empty string if unchecked
+                            $dr = isset($_POST['dr']) ? 'Dr' : '';
+                            $insert_query = mysqli_query($conn, "INSERT INTO users (unique_id, fname, lname, email, password, img, status, dr)
+                            VALUES ({$ran_id}, '{$fname}', '{$lname}', '{$email}', '{$encrypt_pass}', '{$new_img_name}', '{$status}', '{$dr}')");
 
-                <div class="field image">
-                    <label>Select Image</label>
-                    <input type="file" name="image" accept="image/x-png,image/gif,image/jpeg,image/jpg" required>
-                </div>
-                <div class="field button">
-                    <input type="submit" name="submit" value="Continue to Chat">
-                </div>
-            </form>
-        </section>
-    </div>
-
-
-    <script src="javascript/pass-show-hide.js"></script>
-    <script src="javascript/signup-dr.js"></script>
-    
-</body>
-
-</html>
+                            if ($insert_query) {
+                                $_SESSION['unique_id'] = $ran_id;
+                                echo "The account was created"; // Echo "done" when account creation is successful
+                            } else {
+                                echo "Something went wrong. Please try again!";
+                            }
+                        }
+                    } else {
+                        echo "Please upload an image file - jpeg, png, jpg";
+                    }
+                } else {
+                    echo "Please upload an image file - jpeg, png, jpg";
+                }
+            }
+        }
+    } else {
+        echo "$email is not a valid email!";
+    }
+} else {
+    echo "All input fields are required!";
+}
+?>
