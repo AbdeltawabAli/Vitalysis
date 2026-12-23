@@ -14,14 +14,7 @@ continueBtn.onclick = ()=>{
             if(xhr.status === 200){
                 let data = xhr.response;
                 if(data.trim() === "success"){
-                    // Check if the email is vitalysis@gmail.com
-                    let formData = new FormData(form);
-                    let email = formData.get("email");
-                    if(email === "vitalysis@gmail.com"){
-                        location.href = "tableofuser.php";
-                    }else{
-                        location.href = "users.php"; // Redirect to users.php for other emails
-                    }
+                    location.href = "users.php";
                 }else{
                     errorText.style.display = "block";
                     errorText.textContent = data;
