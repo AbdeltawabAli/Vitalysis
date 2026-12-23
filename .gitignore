@@ -1,0 +1,9 @@
+# Local configuration and generated content
+.env
+.env.*
+.venv/
+__pycache__/
+*.py[cod]
+uploads/
+/php/images/*
+!/php/images/default-avatar.png

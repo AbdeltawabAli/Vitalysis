@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Chatbot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/chat.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css"/>
+
+</head>
+<body>
+    <div class="body">
+
+    <header>
+        <div class="logo"><a style="text-decoration: none; color: #e95057;" href="http://127.0.0.1:8000/index.html">vitalysis</a></div>
+        <input type="checkbox" id="nav_check" hidden>
+        <nav>
+            <ul>
+                <li>
+                    <a href="http://127.0.0.1:8000/index.html" class="">Home</a>
+                </li>
+                <li>
+                    <a href="http://127.0.0.1:8000/php/views/login.php"> DR Chat</a>
+                </li>
+                 <li>
+                    <a class="active" href="/medical_chat">Chat Bot</a>
+                </li>
+                <li>
+                    <a href="http://127.0.0.1:8000/about-us.html">About</a>
+                </li>
+                <li>
+                    <a href="http://127.0.0.1:8000/php/views/login.php" class="login">LOGIN</a>
+                </li>
+            </ul>
+        </nav>
+        <label for="nav_check" class="hamburger">
+            <div></div>
+            <div></div>
+        </label>
+    </header>
+<div></div>
+    <h1 class="title-head">Medical Chatbot</h1>
+
+    <div class="chat-container">
+        <div class="chat-box" id="chat-box">
+            <div class="bot botstart">hi can i help you.?</div>
+        </div>
+        <div class="send">
+        <input type="text" id="user-input" placeholder="Type your message...">
+        <button onclick="sendMessage()"><i class="fab fa-telegram-plane"></i></button>
+    </div>
+    </div>
+</div>
+    <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+</body>
+</html>

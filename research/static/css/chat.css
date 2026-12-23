@@ -1,0 +1,316 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    font-family: "futura md bt";
+    text-decoration: none;
+    list-style: none;
+    box-sizing: border-box;
+}
+
+
+.body {
+
+    background-color: #00000069;
+    height: 100vh;
+}
+
+
+body {
+    background-image: url(img/blue.jpg);
+    background-repeat: no-repeat;
+    background-position: left;
+    height: 100%;
+}
+
+
+header {
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 15PX;
+    padding: 0 12PX;
+    margin: 20px 30px;
+    border-radius: 40px;
+    border-bottom: var(--border);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    box-shadow: 1px 5px 5px 0px;
+}
+
+header .logo {
+    color: #0E3368;
+    font-size: 30px;
+    font-family: Lexend;
+    font-weight: 600;
+    line-height: 40px;
+    word-wrap: break-word
+}
+
+header nav ul {
+    display: flex;
+    font-weight: bold;
+    margin-bottom: 0px;
+    text-decoration: none;
+}
+
+header nav ul li a {
+    display: inline-block;
+    color: #000;
+    margin: 0 5px;
+    /* border: 3px solid transparent; */
+    text-transform: uppercase;
+    transition: 0.2s;
+    padding: 4px 10px;
+
+}
+
+header nav ul li a:hover {
+    background-image: linear-gradient(155deg, #0771ab 22%, #46e4ff 88%);
+    color: #fff;
+    border-radius: 30px;
+    padding: 4px 15px;
+  }
+  header nav ul li a.active  {
+    background-image: linear-gradient(258deg, #e95057 12%, #b5343a 88%);
+    color: #fff;
+    border-radius: 30px;
+    padding: 4px 15px;
+  }
+
+.hamburger {
+    cursor: pointer;
+    display: none;
+}
+
+.hamburger div {
+    width: 30px;
+    height: 3px;
+    margin: 5px 0;
+    background-color: #fff;
+    padding: 1px;
+}
+
+@media only screen and (max-width: 900px) {
+    header {
+        padding: 5px 30px;
+    }
+}
+
+@media only screen and (max-width: 780px) {
+    .hamburger {
+        display: block;
+        background-image: linear-gradient(131deg, #000547 29%, #12b7a8 88%);
+
+    }
+
+    header nav {
+        position: absolute;
+        /* width: 85%; */
+        left: -100%;
+        top: 60px;
+        /* width: 100%; */
+        background: #fff;
+        padding: 5px 0;
+        text-align: center;
+        /* margin: 30px 40px; */
+        border-radius: 40px;
+
+        transition: 0.3s;
+    }
+
+    header #nav_check:checked~nav {
+        left: 0;
+        min-width: 70%;
+
+    }
+
+    header nav ul {
+        display: block;
+    }
+
+    header nav ul li a {
+        margin: 5px 0;
+    }
+}
+
+
+.title-head{
+
+    text-align: center;
+    color: #fff;
+    padding: 150px 0;
+}
+
+
+.chat-container {
+    max-width: 600px;
+    position: fixed;
+  top: 50%;
+  left: 50%;
+  /* bring your own prefixes */
+  transform: translate(-50%, -50%);
+    background-color: #ffffff85;
+    border-radius: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.chat-container .outgoing  {
+    margin-left: auto;
+    max-width: calc(100% - 130px);
+    max-height: 500px;
+    height: 300px; /* Set a fixed height for the container */
+    overflow-y: auto; /* Enable vertical scrolling */
+  }
+
+.user{
+    padding: 10px 0;
+    font-weight: bold;
+    background: #e1e1e1;
+    color: #333;
+    border-radius: 18px 18px 18px 0;
+    margin-right: auto;
+    max-width: calc(100% - 80px);
+    text-align: center;
+    animation: slideIn 0.2s ease-out forwards; /* Apply the animation */
+    opacity: 0; /* Initially hide the div */
+}
+
+.bot{
+    background-image: linear-gradient(155deg, #0771ab 22%, #46e4ff 88%);
+    color: #fff;
+
+  border-radius: 18px 18px 0 18px;
+  padding: 10px 15px;
+  font-weight: bold;
+  margin-left: auto;
+  max-width: calc(100% - 80px);
+  text-align: center;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  animation: slideIn 0.8s ease-out forwards; /* Apply the animation */
+    opacity: 0; /* Initially hide the div */
+    animation-delay: 1s; /* Delay the animation for 60 seconds */
+}
+
+.botstart{
+    position: relative;
+    animation: slideIn 0.5s ease-out forwards; /* Apply the animation */
+    opacity: 0; /* Initially hide the div */
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.chat-message {
+    margin-bottom: 20px;
+}
+
+.user-message {
+    background-color: #007bff;
+    color: #fff;
+    border-radius: 8px;
+    padding: 10px 15px;
+    max-width: 70%;
+    align-self: flex-end;
+}
+
+.bot-message {
+    background-color: #f0f0f0;
+    color: #333;
+    border-radius: 8px;
+    padding: 10px 15px;
+    max-width: 70%;
+    align-self: flex-start;
+}
+
+.chat-box{
+    min-height: 200px;
+    height: 400px; /* Set a fixed height for the container */
+    width:400px ;
+    overflow-y: auto; /* Enable vertical scrolling */
+
+    padding: 20px 20px;
+}
+
+.timestamp {
+    font-size: 0.8rem;
+    color: #999;
+    margin-left: 10px;
+}
+
+input[type="text"] {
+    height: 45px;
+    width: calc(100% - 58px);
+    font-size: 16px;
+    padding: 0 13px;
+    border: 1px solid #e6e6e6;
+    outline: none;
+    border-radius: 5px 0 0 5px;
+}
+
+.send{
+    display: flex;
+    padding: 18px 30px;
+    background-color: #b6b6b6;
+    border-radius:0px 0px 20px 20px;
+}
+
+button {
+    color: #fff;
+    width: 55px;
+    border: none;
+    outline: none;
+    background-image: linear-gradient(155deg, #0771ab 22%, #46e4ff 88%);
+    font-size: 19px;
+    cursor: pointer;
+    border-radius: 0 5px 5px 0;
+    transition: all 0.3s ease;
+}
+
+::-webkit-scrollbar{
+    width: 9px;
+}
+
+::-webkit-scrollbar-thumb{
+    background-image: linear-gradient(155deg, #0771ab 22%, #46e4ff 88%);
+border-radius: 6px;
+}
+
+@media (min-width: 500px) and (max-width: 2000px) {
+
+
+
+    .bot{
+
+        max-width: calc(100% - 130px);
+
+    }
+
+    .user{
+
+        max-width: calc(100% - 250px);
+
+    }
+}
+
+@media (max-width:480px) {
+
+
+    .chat-box{
+    max-width: 250px;
+    }
+}

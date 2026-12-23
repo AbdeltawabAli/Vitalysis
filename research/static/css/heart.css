@@ -1,0 +1,302 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    font-family: "futura md bt";
+    text-decoration: none;
+    list-style: none;
+    box-sizing: border-box;
+}
+::-webkit-scrollbar{
+    width: 9px;
+}
+
+::-webkit-scrollbar-thumb{
+    background-image: linear-gradient(155deg, #0771ab 22%, #46e4ff 88%);
+    border-radius: 6px;
+}
+
+.body {
+
+    background-color: #a1a1a191;
+    height: 115vh;
+}
+
+body {
+    background-image: url(img/blue.jpg);
+    background-repeat: no-repeat;
+    background-position: left;
+    background-size: cover;
+    background-color: #00000091;
+    height: 115vh;
+}
+
+
+header {
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 15PX;
+    padding: 0 12PX;
+    margin: 20px 30px;
+    border-radius: 40px;
+    border-bottom: var(--border);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    box-shadow: 1px 5px 5px 0px;
+}
+
+header .logo {
+    color: #0E3368;
+    font-size: 30px;
+    font-family: Lexend;
+    font-weight: 600;
+    line-height: 40px;
+    word-wrap: break-word
+}
+
+header nav ul {
+    display: flex;
+    font-weight: bold;
+    margin-bottom: 0px;
+    text-decoration: none;
+}
+
+header nav ul li a {
+    display: inline-block;
+    color: #000;
+    margin: 0 5px;
+    /* border: 3px solid transparent; */
+    text-transform: uppercase;
+    transition: 0.2s;
+    padding: 4px 10px;
+
+}
+
+header nav ul li a.active {
+    background-image: linear-gradient(155deg, #0771ab 22%, #46e4ff 88%);
+    color: #fff;
+    border-radius: 30px;
+    padding: 4px 15px;
+  }
+  header nav ul li a:hover   {
+    background-image: linear-gradient(258deg, #e95057 12%, #b5343a 88%);
+    color: #fff;
+    border-radius: 30px;
+    padding: 4px 15px;
+  }
+
+.hamburger {
+    cursor: pointer;
+    display: none;
+}
+
+.hamburger div {
+    width: 30px;
+    height: 3px;
+    margin: 5px 0;
+    background-color: #fff;
+    padding: 1px;
+}
+
+@media only screen and (max-width: 900px) {
+    header {
+        padding: 5px 30px;
+    }
+}
+
+@media only screen and (max-width: 780px) {
+    .hamburger {
+        display: block;
+        background-image: linear-gradient(131deg, #000547 29%, #12b7a8 88%);
+
+    }
+
+    header nav {
+        position: absolute;
+        /* width: 85%; */
+        left: -100%;
+        top: 60px;
+        /* width: 100%; */
+        background: #fff;
+        padding: 5px 0;
+        text-align: center;
+        /* margin: 30px 40px; */
+        border-radius: 40px;
+
+        transition: 0.3s;
+    }
+
+    header #nav_check:checked~nav {
+        left: 0;
+        min-width: 70%;
+
+    }
+
+    header nav ul {
+        display: block;
+    }
+
+    header nav ul li a {
+        margin: 5px 0;
+    }
+}
+
+
+.container {
+    max-width: 760px;
+    height: 100vh;
+    margin: 0 auto;
+    padding: 50px 50px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px 5px rgb(85 84 84 / 41%);
+
+}
+.RR{
+    display: flex;
+    align-items: center;
+    justify-items: center;
+    justify-content: center;
+    margin-top: 30px;
+    padding: 0 40px;
+}
+h1 {
+    text-align: center;
+    color: #004971;
+    margin-bottom: 30px;
+}
+
+form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-gap: 20px;
+}
+
+label {
+    font-weight: bold;
+    color: #004971;
+    margin-left: 15px;
+}
+
+input[type="number"],
+select {
+    height: 30px;
+    width: 100%;
+    font-size: 16px;
+    padding: 0 10px;
+    border-radius: 30px;
+    border: none;
+}
+
+.datas {
+    margin-top: 15px;
+}
+
+.edit-button-container {
+    grid-column: 1 / -1;
+    /* Span across all columns */
+    text-align: center;
+    /* Center the content horizontally */
+}
+
+button[type="submit"] {
+    height: 36px;
+    margin: 30px 0;
+    border: none;
+    font-size: 17px;
+    background-image: linear-gradient(155deg, #0771ab 22%, #46e4ff 88%);
+
+    color: #fff;
+    border-radius: 30px;
+    cursor: pointer;
+    transition:  0.3s;
+}
+
+button[type="submit"]:hover {
+    box-shadow: 0px 1px 20px 0px rgb(255 255 255 / 65%)
+}
+
+.hidden {
+    display: none;
+}
+
+#predictionResult {
+    width: 100%;
+    font-size: 17px;
+    padding: 22px 10px;
+    margin-top: 30px;
+    text-align: center;
+    color: rgb(255, 255, 255);
+    font-weight: bold;
+
+}
+
+#stDepression {
+    height: 30px;
+    width: 100%;
+    font-size: 16px;
+    padding: 0 10px;
+    border-radius: 30px;
+    border: 1px solid #ccc;
+
+}
+.form {
+    padding: 25px 30px;
+}
+
+.form form {
+    margin: 20px 0;
+}
+
+
+.form form .field {
+    display: flex;
+    margin-bottom: 10px;
+    flex-direction: column;
+    position: relative;
+}
+
+.form form .field label {
+    margin-bottom: 2px;
+    font-weight: bold;
+}
+
+
+
+.form form .field label {
+    margin-bottom: 2px;
+}
+
+.form form .input input,select,option {
+    height: 30px;
+    width: 100%;
+    font-size: 16px;
+    padding: 0 10px;
+    border-radius: 30px;
+
+}
+
+
+.form form .field input {
+    outline: none;
+}
+
+.form form .image input {
+    font-size: 17px;
+}
+
+.form form .button input,
+.button {
+    height: 45px;
+    border: none;
+    font-size: 17px;
+    background-image: linear-gradient(155deg, #724af9 22%, #46e4ff 88%);
+    color: #fff;
+    border-radius: 30px;
+    cursor: pointer;
+}

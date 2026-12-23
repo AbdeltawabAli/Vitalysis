@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Disease Prediction</title>
+    <link rel="stylesheet" href="/static/css/bootstrap.min.css">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/heart.css') }}">
+</head>
+<body>
+<div class="body">
+
+    <header>
+        <div class="logo"><a style="text-decoration: none; color: #e95057;" href="http://127.0.0.1:8000/index.html">vitalysis</a></div>
+        <input type="checkbox" id="nav_check" hidden>
+        <nav>
+            <ul>
+                <li>
+                    <a href="http://127.0.0.1:8000/index.html" class="">Home</a>
+                </li>
+                <li>
+                    <a href="http://127.0.0.1:8000/php/views/login.php"> DR Chat</a>
+                </li>
+                <li>
+                    <a  href="/medical_chat">Chat Bot</a>
+                </li>
+                <li>
+                <li>
+                    <a href="http://127.0.0.1:8000/about-us.html">About</a>
+                </li>
+                <li>
+                    <a href="http://127.0.0.1:8000/php/views/login.php" class="login">LOGIN</a>
+                </li>
+            </ul>
+        </nav>
+        <label for="nav_check" class="hamburger">
+            <div></div>
+            <div></div>
+        </label>
+    </header>
+    <div class=" container both row col justify-content-center ">
+
+    <div class=" RR sec-2 col-xl-6 col-lg-6 col-md-5 col-sm-12 ">
+
+        <img class=" iiimmmg  row col col-xxl-2" src="/static/css/img/33.png">
+
+    </div>
+
+    <div class="">
+        <h1>Heart Disease Prediction</h1>
+        <form id="heartDiseaseForm">
+            <div class="field input">
+            <label for="age">Age:</label>
+            <input type="number" id="age" name="age" required>
+            </div>
+            <div class="field input">
+            <label for="sex">Sex:</label>
+            <select id="sex" name="sex" required>
+                <option value="0">Female</option>
+                <option value="1">Male</option>
+            </select>
+            </div>
+            <div class="field input">
+            <label for="chestPainType">Chest Pain Type:</label>
+            <select id="chestPainType" name="chestPainType" required>
+                <option value="0">typical angina</option>
+                <option value="1">atypical angina</option>
+                <option value="2">non-anginal pain</option>
+                <option value="3">asymptomatic</option>
+            </select>
+            </div>
+            <div class="field input">
+            <label for="restingBloodPressure">Resting Blood Pressure:</label>
+            <input type="number" id="restingBloodPressure" name="restingBloodPressure" required>
+            </div>
+            <div class="field input">
+            <label for="cholesterol">Cholesterol:</label>
+            <input type="number" id="cholesterol" name="cholesterol" required>
+            </div>
+            <div class="field input">
+            <label for="fastingBloodSugar">Fasting Blood Sugar:</label>
+            <select id="fastingBloodSugar" name="fastingBloodSugar" required>
+                <option value="0">Less Than 120 mg/dl</option>
+                <option value="1">Greater Than or Equal To 120 mg/dl</option>
+            </select>
+            </div>
+            <div class="field input">
+            <label for="restECG">Rest ECG:</label>
+            <select id="restECG" name="restECG" required>
+                <option value="0">Normal</option>
+                <option value="1">Having ST-T Wave Abnormality</option>
+                <option value="2">Showing Probable or Definite Left Ventricular Hypertrophy</option>
+            </select>
+            </div>
+            <div class="field input">
+            <label for="maxHeartRateAchieved">Max Heart Rate Achieved:</label>
+            <input type="number" id="maxHeartRateAchieved" name="maxHeartRateAchieved" required>
+            </div>
+            <div class="field input">
+            <label for="exerciseInducedAngina">Exercise Induced Angina:</label>
+            <select id="exerciseInducedAngina" name="exerciseInducedAngina" required>
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+            </select>
+            </div>
+            <div class="field input">
+            <label for="stDepression">ST Depression:</label>
+            <input type="float" id="stDepression" name="stDepression" required>
+            </div>
+            <div class="field input">
+            <label for="stSlope">ST Slope:</label>
+            <select id="stSlope" name="stSlope" required>
+                <option value="0">Upsloping</option>
+                <option value="1">Flat</option>
+                <option value="2">Downsloping</option>
+            </select>
+            </div>
+            <div class="field input">
+            <label for="numMajorVessels">Number of Major Vessels:</label>
+            <input type="number" id="numMajorVessels" name="numMajorVessels" required>
+            </div>
+            <div style="width: 100%;" class="field input">
+            <label for="thalassemia">Thalassemia:</label>
+            <select  id="thalassemia" name="thalassemia" required>
+                <option value="1">Fixed defect (lack of blood flow in part of the heart)</option>
+                <option value="2">Normal blood flow</option>
+                <option value="3">Reversible defect (blood flow is observed but is not normal)</option>
+            </select>
+            </div>
+
+            <button type="submit" >Check</button>
+        </form>
+        <div id="predictionResult" class="hidden"></div>
+    </div>
+    </div>
+</div>
+    <script src="{{ url_for('static', filename='js/heart.js') }}"></script>
+</body>
+</html>
